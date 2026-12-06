@@ -7,6 +7,7 @@
 typedef struct {
     char username[US_USER_MAX];
     char password_hash[65];
+    char salt[33];
     char email[US_EMAIL_MAX];
     unsigned failed_attempts;
     time_t locked_until;
