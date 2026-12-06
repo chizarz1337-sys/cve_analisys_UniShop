@@ -1,0 +1,19 @@
+== required ==
+cmake          /usr/bin/cmake
+ninja          /usr/bin/ninja
+gcc            /usr/lib64/ccache/gcc
+clang          /usr/lib64/ccache/clang
+cppcheck       /usr/bin/cppcheck
+scan-build     /usr/bin/scan-build
+clang-tidy     /usr/bin/clang-tidy
+valgrind       /usr/bin/valgrind
+gcovr          /usr/bin/gcovr
+git            /usr/bin/git
+
+== optional ==
+mull-runner    MISSING
+mull           MISSING
+clang-format   /usr/bin/clang-format
+gdb            /usr/bin/gdb
+strace         MISSING
+exit=0
