@@ -11,11 +11,13 @@ mkdir -p "$out"
 ctest --test-dir "$root/build/coverage" --output-on-failure 2>&1 | tee "$out/ctest-coverage.log"
 
 gcovr --root "$root" --filter 'src/' \
+    --gcov-ignore-parse-errors suspicious_hits.warn \
     --txt "$out/coverage.txt" \
     --json-summary-pretty --json-summary "$out/coverage-summary.json" \
     --html-details "$out/index.html"
 
 gcovr --root "$root" --filter 'src/' \
+    --gcov-ignore-parse-errors suspicious_hits.warn \
     --txt-metric branch --txt "$out/coverage-branches.txt"
 
 cat "$out/coverage.txt"
