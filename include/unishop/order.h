@@ -16,6 +16,8 @@ typedef struct {
     us_cart_t cart;
     us_price_t price;
     us_order_status_t status;
+    us_product_t snapshot[US_CART_MAX];
+    us_product_t *reserved[US_CART_MAX];
 } us_order_t;
 
 int us_order_create(us_order_t *order, unsigned id, const char *username,

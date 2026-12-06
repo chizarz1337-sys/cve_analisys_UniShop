@@ -1,28 +1,76 @@
 #include "unishop/order.h"
 
+#include <limits.h>
 #include <string.h>
+
+static void release_reserved(us_order_t *order, size_t count) {
+    size_t i;
+
+    for (i = 0; i < count; ++i) {
+        if (order->reserved[i]) {
+            (void)us_product_release(order->reserved[i], order->cart.lines[i].quantity);
+            order->reserved[i] = NULL;
+        }
+    }
+}
 
 int us_order_create(us_order_t *order, unsigned id, const char *username,
                     us_cart_t *cart, const char *coupon, int vip, int tax_basis_points) {
+    us_price_t price;
+    size_t username_length;
     size_t i;
     int rc;
+
     if (!order || !username || !cart) {
         return US_ERR_ARGUMENT;
     }
+    username_length = strlen(username);
+    if (username_length == 0 || username_length >= US_USER_MAX) {
+        return US_ERR_ARGUMENT;
+    }
+    if (cart->count > US_CART_MAX) {
+        return US_ERR_ARGUMENT;
+    }
+
+    for (i = 0; i < cart->count; ++i) {
+        if (!cart->lines[i].product || cart->lines[i].quantity < 0) {
+            return US_ERR_ARGUMENT;
+        }
+    }
+
+    memset(order, 0, sizeof(*order));
     for (i = 0; i < cart->count; ++i) {
         rc = us_product_reserve(cart->lines[i].product, cart->lines[i].quantity);
         if (rc != US_OK) {
+            release_reserved(order, i);
+            memset(order, 0, sizeof(*order));
             return rc;
         }
+        order->reserved[i] = cart->lines[i].product;
+        order->cart.lines[i].product = cart->lines[i].product;
+        order->cart.lines[i].quantity = cart->lines[i].quantity;
+        order->cart.count = i + 1;
     }
-    rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &order->price);
+
+    rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &price);
     if (rc != US_OK) {
+        release_reserved(order, cart->count);
+        memset(order, 0, sizeof(*order));
         return rc;
     }
+
     order->id = id;
-    strcpy(order->username, username);
-    order->cart = *cart;
+    memcpy(order->username, username, username_length + 1);
+    order->price = price;
     order->status = US_ORDER_NEW;
+    order->cart.count = cart->count;
+
+    for (i = 0; i < cart->count; ++i) {
+        order->snapshot[i] = *cart->lines[i].product;
+        order->cart.lines[i].product = &order->snapshot[i];
+        order->cart.lines[i].quantity = cart->lines[i].quantity;
+    }
+
     us_cart_clear(cart);
     return US_OK;
 }
@@ -31,12 +79,18 @@ int us_order_pay(us_order_t *order) {
     if (!order) {
         return US_ERR_ARGUMENT;
     }
+    if (order->status != US_ORDER_NEW) {
+        return US_ERR_STATE;
+    }
     order->status = US_ORDER_PAID;
     return US_OK;
 }
 
 int us_order_ship(us_order_t *order) {
-    if (!order || order->status == US_ORDER_CANCELLED) {
+    if (!order) {
+        return US_ERR_ARGUMENT;
+    }
+    if (order->status != US_ORDER_PAID) {
         return US_ERR_STATE;
     }
     order->status = US_ORDER_SHIPPED;
@@ -45,11 +99,24 @@ int us_order_ship(us_order_t *order) {
 
 int us_order_cancel(us_order_t *order) {
     size_t i;
-    if (!order || order->status == US_ORDER_PAID) {
+    int rc;
+
+    if (!order) {
+        return US_ERR_ARGUMENT;
+    }
+    if (order->status != US_ORDER_NEW) {
         return US_ERR_STATE;
     }
+
     for (i = 0; i < order->cart.count; ++i) {
-        us_product_release(order->cart.lines[i].product, order->cart.lines[i].quantity);
+        if (!order->reserved[i]) {
+            continue;
+        }
+        rc = us_product_release(order->reserved[i], order->cart.lines[i].quantity);
+        if (rc != US_OK) {
+            return rc;
+        }
+        order->reserved[i] = NULL;
     }
     order->status = US_ORDER_CANCELLED;
     return US_OK;
