@@ -38,9 +38,21 @@ target_link_libraries(unishop_cli PRIVATE unishop)
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(unishop_tests tests/test_main.c)
+    add_executable(unishop_tests
+        tests/test_main.c
+        tests/test_util.c
+        tests/test_product_cart.c
+        tests/test_pricing.c
+        tests/test_auth.c
+        tests/test_order.c
+        tests/test_storage_files.c
+        tests/test_integration.c
+    )
     target_link_libraries(unishop_tests PRIVATE unishop)
+    target_compile_definitions(unishop_tests PRIVATE _POSIX_C_SOURCE=200809L)
+    target_compile_options(unishop_tests PRIVATE -Wall -Wextra -Wpedantic)
     add_test(NAME unishop_tests COMMAND unishop_tests)
+    add_test(NAME unishop_cli COMMAND unishop_cli)
 endif()
 
 if(BUILD_FUZZERS)
