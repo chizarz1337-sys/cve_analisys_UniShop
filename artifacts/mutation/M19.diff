@@ -1,0 +1,9 @@
+--- a/src/auth.c
++++ b/src/auth.c
+@@ -11,5 +11,5 @@
+ #define US_HASH_BYTES 32U
+ #define US_KDF_ITERATIONS 10000U
+-#define US_RESET_TOKEN_BYTES 15U
++#define US_RESET_TOKEN_BYTES 14U
+ 
+ typedef struct {

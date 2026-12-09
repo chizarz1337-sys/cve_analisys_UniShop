@@ -1,0 +1,9 @@
+--- a/src/pricing.c
++++ b/src/pricing.c
+@@ -38,5 +38,5 @@
+     int64_t total;
+ 
+-    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
++    if (!cart || !out || tax_basis_points < 0 || tax_basis_points >= 10000) {
+         return US_ERR_ARGUMENT;
+     }

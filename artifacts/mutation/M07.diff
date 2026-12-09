@@ -1,0 +1,9 @@
+--- a/src/product.c
++++ b/src/product.c
+@@ -75,5 +75,5 @@
+         return US_ERR_ARGUMENT;
+     }
+-    if (quantity > INT_MAX - product->stock) {
++    if (quantity >= INT_MAX - product->stock) {
+         return US_ERR_RANGE;
+     }

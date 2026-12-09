@@ -1,0 +1,9 @@
+--- a/src/storage.c
++++ b/src/storage.c
+@@ -195,5 +195,5 @@
+     if (!read_u32(file, &magic) || !read_u32(file, &version) ||
+         !read_u32(file, &count) || magic != US_STORAGE_MAGIC ||
+-        version != US_STORAGE_VERSION || count > US_PRODUCTS_MAX) {
++        version != US_STORAGE_VERSION || count >= US_PRODUCTS_MAX) {
+         fclose(file);
+         return US_ERR_FORMAT;

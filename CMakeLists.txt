@@ -46,6 +46,8 @@ if(BUILD_TESTING)
         tests/test_auth.c
         tests/test_order.c
         tests/test_storage_files.c
+        tests/test_fuzz.c
+        tests/test_mutation_regressions.c
         tests/test_integration.c
     )
     target_link_libraries(unishop_tests PRIVATE unishop)
@@ -59,6 +61,9 @@ if(BUILD_FUZZERS)
     if(NOT CMAKE_C_COMPILER_ID MATCHES "Clang")
         message(FATAL_ERROR "BUILD_FUZZERS requires Clang")
     endif()
+    target_compile_options(unishop PRIVATE
+        -g -O1 -fsanitize=fuzzer-no-link,address,undefined)
+    target_link_options(unishop PUBLIC -fsanitize=address,undefined)
     add_executable(fuzz_import fuzz/fuzz_import.c)
     target_link_libraries(fuzz_import PRIVATE unishop)
     target_compile_options(fuzz_import PRIVATE -g -O1 -fsanitize=fuzzer,address,undefined)

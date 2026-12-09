@@ -1,0 +1,9 @@
+--- a/src/product.c
++++ b/src/product.c
+@@ -49,5 +49,5 @@
+ 
+     name_length = strlen(name);
+-    if (name_length >= US_NAME_MAX) {
++    if (name_length > US_NAME_MAX) {
+         return US_ERR_ARGUMENT;
+     }

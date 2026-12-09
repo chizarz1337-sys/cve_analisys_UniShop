@@ -1,0 +1,9 @@
+--- a/src/pricing.c
++++ b/src/pricing.c
+@@ -47,5 +47,5 @@
+     }
+ 
+-    if (coupon && strcmp(coupon, "SAVE10") == 0 && subtotal >= 10000) {
++    if (coupon && strcmp(coupon, "SAVE10") == 0 && subtotal > 10000) {
+         coupon_discount = round_half_up(subtotal, 10, 100);
+     } else if (coupon && strcmp(coupon, "FIXED5") == 0) {

@@ -1,0 +1,9 @@
+--- a/src/files.c
++++ b/src/files.c
+@@ -181,5 +181,5 @@
+         }
+     }
+-    if (ferror(input)) {
++    if (0) {
+         copied = 0;
+     }

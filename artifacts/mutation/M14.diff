@@ -1,0 +1,9 @@
+--- a/src/storage.c
++++ b/src/storage.c
+@@ -30,5 +30,5 @@
+     sku_length = bounded_length(product->sku, US_SKU_MAX);
+     name_length = bounded_length(product->name, US_NAME_MAX);
+-    return sku_length > 0 && sku_length < US_SKU_MAX &&
++    return sku_length > 0 && sku_length <= US_SKU_MAX &&
+            name_length < US_NAME_MAX &&
+            product->price_cents >= 0 && product->stock >= 0;

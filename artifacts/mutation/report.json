@@ -1,0 +1,182 @@
+[
+  {
+    "id": "M01",
+    "file": "src/pricing.c",
+    "line": 49,
+    "description": "SAVE10 threshold becomes exclusive",
+    "find": "subtotal >= 10000",
+    "replace": "subtotal > 10000",
+    "status": "killed"
+  },
+  {
+    "id": "M02",
+    "file": "src/pricing.c",
+    "line": 66,
+    "description": "free shipping threshold becomes exclusive",
+    "find": "discounted >= 5000",
+    "replace": "discounted > 5000",
+    "status": "killed"
+  },
+  {
+    "id": "M03",
+    "file": "src/pricing.c",
+    "line": 40,
+    "description": "tax upper bound becomes exclusive",
+    "find": "tax_basis_points > 10000",
+    "replace": "tax_basis_points >= 10000",
+    "status": "killed"
+  },
+  {
+    "id": "M04",
+    "file": "src/cart.c",
+    "line": 46,
+    "description": "quantity overflow boundary becomes strict",
+    "find": "quantity > INT_MAX - cart->lines[i].quantity",
+    "replace": "quantity >= INT_MAX - cart->lines[i].quantity",
+    "status": "killed"
+  },
+  {
+    "id": "M05",
+    "file": "src/cart.c",
+    "line": 54,
+    "description": "cart capacity check allows one extra line",
+    "find": "cart->count >= US_CART_MAX",
+    "replace": "cart->count > US_CART_MAX",
+    "status": "killed"
+  },
+  {
+    "id": "M06",
+    "file": "src/product.c",
+    "line": 66,
+    "description": "reservation of the whole stock is rejected",
+    "find": "quantity > product->stock",
+    "replace": "quantity >= product->stock",
+    "status": "killed"
+  },
+  {
+    "id": "M07",
+    "file": "src/product.c",
+    "line": 77,
+    "description": "release boundary becomes strict",
+    "find": "quantity > INT_MAX - product->stock",
+    "replace": "quantity >= INT_MAX - product->stock",
+    "status": "killed"
+  },
+  {
+    "id": "M08",
+    "file": "src/order.c",
+    "line": 28,
+    "description": "32-byte username passes the length check",
+    "find": "username_length >= US_USER_MAX",
+    "replace": "username_length > US_USER_MAX",
+    "status": "killed"
+  },
+  {
+    "id": "M09",
+    "file": "src/order.c",
+    "line": 31,
+    "description": "full 16-line cart is rejected",
+    "find": "cart->count > US_CART_MAX",
+    "replace": "cart->count >= US_CART_MAX",
+    "status": "killed"
+  },
+  {
+    "id": "M10",
+    "file": "src/storage.c",
+    "line": 126,
+    "description": "saving a full 32-product repository is rejected",
+    "find": "repo->count > US_PRODUCTS_MAX",
+    "replace": "repo->count >= US_PRODUCTS_MAX",
+    "status": "killed"
+  },
+  {
+    "id": "M11",
+    "file": "src/storage.c",
+    "line": 197,
+    "description": "loading exactly 32 records is rejected",
+    "find": "version != US_STORAGE_VERSION || count > US_PRODUCTS_MAX",
+    "replace": "version != US_STORAGE_VERSION || count >= US_PRODUCTS_MAX",
+    "status": "killed"
+  },
+  {
+    "id": "M12",
+    "file": "src/files.c",
+    "line": 183,
+    "description": "read errors are ignored during backup",
+    "find": "if (ferror(input)) {",
+    "replace": "if (0) {",
+    "status": "killed"
+  },
+  {
+    "id": "M13",
+    "file": "src/cart.c",
+    "line": 27,
+    "description": "cart accepts a non-terminated 64-byte name",
+    "find": "name_length < US_NAME_MAX",
+    "replace": "name_length <= US_NAME_MAX",
+    "status": "killed"
+  },
+  {
+    "id": "M14",
+    "file": "src/storage.c",
+    "line": 32,
+    "description": "repository accepts a non-terminated 16-byte SKU",
+    "find": "sku_length < US_SKU_MAX",
+    "replace": "sku_length <= US_SKU_MAX",
+    "status": "killed"
+  },
+  {
+    "id": "M15",
+    "file": "src/auth.c",
+    "line": 454,
+    "description": "lockout happens only after the sixth failure",
+    "find": "user->failed_attempts >= 5U",
+    "replace": "user->failed_attempts > 5U",
+    "status": "killed"
+  },
+  {
+    "id": "M16",
+    "file": "src/files.c",
+    "line": 254,
+    "description": "parser accepts a 96-byte line",
+    "find": "size >= sizeof(buffer)",
+    "replace": "size > sizeof(buffer)",
+    "status": "killed"
+  },
+  {
+    "id": "M17",
+    "file": "src/files.c",
+    "line": 58,
+    "description": "CSV no longer escapes the '-' formula prefix",
+    "find": "*cursor == '=' || *cursor == '+' || *cursor == '-' || *cursor == '@'",
+    "replace": "*cursor == '=' || *cursor == '+' || *cursor == '@'",
+    "status": "killed"
+  },
+  {
+    "id": "M18",
+    "file": "src/cart.c",
+    "line": 75,
+    "description": "cart removal copies one extra element",
+    "find": "(cart->count - i - 1)",
+    "replace": "(cart->count - i)",
+    "status": "survived"
+  },
+  {
+    "id": "M19",
+    "file": "src/auth.c",
+    "line": 13,
+    "description": "reset token loses one byte",
+    "find": "#define US_RESET_TOKEN_BYTES 15U",
+    "replace": "#define US_RESET_TOKEN_BYTES 14U",
+    "status": "killed"
+  },
+  {
+    "id": "M20",
+    "file": "src/product.c",
+    "line": 51,
+    "description": "64-byte product name is accepted",
+    "find": "name_length >= US_NAME_MAX",
+    "replace": "name_length > US_NAME_MAX",
+    "status": "killed"
+  }
+]

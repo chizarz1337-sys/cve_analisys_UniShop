@@ -1,0 +1,9 @@
+--- a/src/cart.c
++++ b/src/cart.c
+@@ -73,5 +73,5 @@
+             if (i + 1 < cart->count) {
+                 memmove(&cart->lines[i], &cart->lines[i + 1],
+-                        (cart->count - i - 1) * sizeof(cart->lines[0]));
++                        (cart->count - i) * sizeof(cart->lines[0]));
+             }
+             cart->count--;

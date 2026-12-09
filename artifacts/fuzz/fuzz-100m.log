@@ -1,0 +1,50 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3348419640
+INFO: Loaded 1 modules   (381 inline 8-bit counters): 381 [0x624a70, 0x624bed), 
+INFO: Loaded 1 PC tables (381 PCs): 381 [0x5dbdc0,0x5dd590), 
+INFO:      129 files found in artifacts/fuzz/corpus
+INFO: seed corpus: files: 129 min: 1b max: 96b total: 2144b rss: 33Mb
+#130	INITED cov: 94 ft: 263 corp: 60/1134b exec/s: 0 rss: 35Mb
+#1746	REDUCE cov: 94 ft: 263 corp: 60/1132b lim: 108 exec/s: 0 rss: 37Mb L: 15/96 MS: 1 EraseBytes-
+#3872	REDUCE cov: 94 ft: 263 corp: 60/1131b lim: 126 exec/s: 0 rss: 39Mb L: 8/96 MS: 1 EraseBytes-
+#5228	REDUCE cov: 94 ft: 263 corp: 60/1130b lim: 128 exec/s: 0 rss: 39Mb L: 14/96 MS: 1 EraseBytes-
+#5905	REDUCE cov: 94 ft: 263 corp: 60/1129b lim: 128 exec/s: 0 rss: 39Mb L: 13/96 MS: 2 ChangeASCIIInt-EraseBytes-
+#11021	REDUCE cov: 94 ft: 263 corp: 60/1127b lim: 128 exec/s: 0 rss: 40Mb L: 28/96 MS: 1 EraseBytes-
+#16012	REDUCE cov: 94 ft: 263 corp: 60/1125b lim: 128 exec/s: 0 rss: 40Mb L: 14/96 MS: 1 EraseBytes-
+#23288	REDUCE cov: 94 ft: 263 corp: 60/1124b lim: 128 exec/s: 0 rss: 41Mb L: 12/96 MS: 1 EraseBytes-
+#24614	REDUCE cov: 94 ft: 263 corp: 60/1123b lim: 128 exec/s: 0 rss: 41Mb L: 26/96 MS: 1 EraseBytes-
+#24830	REDUCE cov: 94 ft: 263 corp: 60/1122b lim: 128 exec/s: 0 rss: 41Mb L: 7/96 MS: 1 EraseBytes-
+#33242	REDUCE cov: 94 ft: 263 corp: 60/1121b lim: 128 exec/s: 0 rss: 42Mb L: 25/96 MS: 2 ChangeASCIIInt-EraseBytes-
+#39278	REDUCE cov: 94 ft: 263 corp: 60/1120b lim: 128 exec/s: 0 rss: 43Mb L: 10/96 MS: 1 EraseBytes-
+#40115	REDUCE cov: 94 ft: 263 corp: 60/1118b lim: 128 exec/s: 0 rss: 43Mb L: 26/96 MS: 2 ShuffleBytes-EraseBytes-
+#47261	REDUCE cov: 94 ft: 263 corp: 60/1117b lim: 128 exec/s: 0 rss: 43Mb L: 17/96 MS: 1 EraseBytes-
+#54368	REDUCE cov: 94 ft: 263 corp: 60/1116b lim: 128 exec/s: 0 rss: 44Mb L: 16/96 MS: 2 CrossOver-EraseBytes-
+#65119	REDUCE cov: 94 ft: 263 corp: 60/1115b lim: 128 exec/s: 0 rss: 45Mb L: 11/96 MS: 1 EraseBytes-
+#122460	REDUCE cov: 94 ft: 263 corp: 60/1114b lim: 128 exec/s: 0 rss: 50Mb L: 25/96 MS: 1 EraseBytes-
+#129579	REDUCE cov: 94 ft: 263 corp: 60/1113b lim: 128 exec/s: 0 rss: 50Mb L: 24/96 MS: 4 ChangeBit-CopyPart-EraseBytes-CopyPart-
+#139116	REDUCE cov: 94 ft: 263 corp: 60/1112b lim: 128 exec/s: 0 rss: 51Mb L: 10/96 MS: 2 ShuffleBytes-EraseBytes-
+#157422	REDUCE cov: 94 ft: 263 corp: 60/1111b lim: 128 exec/s: 0 rss: 53Mb L: 25/96 MS: 1 EraseBytes-
+#180239	REDUCE cov: 94 ft: 263 corp: 60/1110b lim: 128 exec/s: 0 rss: 55Mb L: 9/96 MS: 2 ChangeBit-EraseBytes-
+#183390	REDUCE cov: 94 ft: 263 corp: 60/1109b lim: 128 exec/s: 0 rss: 55Mb L: 41/96 MS: 1 EraseBytes-
+#310077	RELOAD cov: 94 ft: 264 corp: 61/1135b lim: 128 exec/s: 310077 rss: 67Mb
+#334268	REDUCE cov: 94 ft: 264 corp: 61/1133b lim: 128 exec/s: 334268 rss: 69Mb L: 39/96 MS: 1 EraseBytes-
+#429459	REDUCE cov: 94 ft: 264 corp: 61/1131b lim: 128 exec/s: 429459 rss: 78Mb L: 22/96 MS: 1 EraseBytes-
+#478905	REDUCE cov: 94 ft: 264 corp: 61/1130b lim: 128 exec/s: 478905 rss: 83Mb L: 38/96 MS: 1 EraseBytes-
+#689586	REDUCE cov: 94 ft: 264 corp: 61/1129b lim: 128 exec/s: 344793 rss: 101Mb L: 39/96 MS: 1 EraseBytes-
+#1048576	pulse  cov: 94 ft: 264 corp: 61/1129b lim: 128 exec/s: 349525 rss: 131Mb
+#1281848	REDUCE cov: 94 ft: 264 corp: 61/1128b lim: 128 exec/s: 427282 rss: 151Mb L: 74/96 MS: 2 InsertByte-EraseBytes-
+#2097152	pulse  cov: 94 ft: 264 corp: 61/1128b lim: 128 exec/s: 349525 rss: 220Mb
+#4194304	pulse  cov: 94 ft: 264 corp: 61/1128b lim: 128 exec/s: 322638 rss: 402Mb
+#8388608	pulse  cov: 94 ft: 264 corp: 61/1128b lim: 128 exec/s: 310689 rss: 521Mb
+#10803595	REDUCE cov: 94 ft: 264 corp: 61/1127b lim: 128 exec/s: 317752 rss: 521Mb L: 73/96 MS: 2 ChangeBit-EraseBytes-
+#16777216	pulse  cov: 94 ft: 264 corp: 61/1127b lim: 128 exec/s: 316551 rss: 521Mb
+#19051707	REDUCE cov: 94 ft: 264 corp: 61/1126b lim: 128 exec/s: 317528 rss: 521Mb L: 24/96 MS: 1 EraseBytes-
+#33554432	pulse  cov: 94 ft: 264 corp: 61/1126b lim: 128 exec/s: 316551 rss: 521Mb
+#67108864	pulse  cov: 94 ft: 264 corp: 61/1126b lim: 128 exec/s: 318051 rss: 521Mb
+#100000000	DONE   cov: 94 ft: 264 corp: 61/1126b lim: 128 exec/s: 317460 rss: 521Mb
+Done 100000000 runs in 315 second(s)
+stat::number_of_executed_units: 100000000
+stat::average_exec_per_sec:     317460
+stat::new_units_added:          28
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              521

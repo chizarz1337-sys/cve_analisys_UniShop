@@ -1,0 +1,9 @@
+--- a/src/files.c
++++ b/src/files.c
+@@ -252,5 +252,5 @@
+         return US_ERR_ARGUMENT;
+     }
+-    if (size == 0 || size >= sizeof(buffer) || memchr(data, 0, size) != NULL) {
++    if (size == 0 || size > sizeof(buffer) || memchr(data, 0, size) != NULL) {
+         return US_ERR_FORMAT;
+     }

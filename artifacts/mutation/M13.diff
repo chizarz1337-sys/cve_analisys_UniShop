@@ -1,0 +1,9 @@
+--- a/src/cart.c
++++ b/src/cart.c
+@@ -25,5 +25,5 @@
+     name_length = bounded_length(product->name, US_NAME_MAX);
+     return sku_length > 0 && sku_length < US_SKU_MAX &&
+-           name_length < US_NAME_MAX &&
++           name_length <= US_NAME_MAX &&
+            product->price_cents >= 0 && product->stock >= 0;
+ }

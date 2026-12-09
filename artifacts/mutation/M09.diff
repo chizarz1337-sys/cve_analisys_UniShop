@@ -1,0 +1,9 @@
+--- a/src/order.c
++++ b/src/order.c
+@@ -29,5 +29,5 @@
+         return US_ERR_ARGUMENT;
+     }
+-    if (cart->count > US_CART_MAX) {
++    if (cart->count >= US_CART_MAX) {
+         return US_ERR_ARGUMENT;
+     }

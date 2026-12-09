@@ -1,0 +1,9 @@
+--- a/src/auth.c
++++ b/src/auth.c
+@@ -452,5 +452,5 @@
+             user->failed_attempts++;
+         }
+-        if (user->failed_attempts >= 5U) {
++        if (user->failed_attempts > 5U) {
+             user->locked_until = now + 600;
+         }

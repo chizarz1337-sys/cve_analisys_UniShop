@@ -1,0 +1,9 @@
+--- a/src/storage.c
++++ b/src/storage.c
+@@ -124,5 +124,5 @@
+     int length;
+ 
+-    if (!repo || !path || repo->count > US_PRODUCTS_MAX) {
++    if (!repo || !path || repo->count >= US_PRODUCTS_MAX) {
+         return US_ERR_ARGUMENT;
+     }

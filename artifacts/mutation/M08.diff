@@ -1,0 +1,9 @@
+--- a/src/order.c
++++ b/src/order.c
+@@ -26,5 +26,5 @@
+     }
+     username_length = strlen(username);
+-    if (username_length == 0 || username_length >= US_USER_MAX) {
++    if (username_length == 0 || username_length > US_USER_MAX) {
+         return US_ERR_ARGUMENT;
+     }

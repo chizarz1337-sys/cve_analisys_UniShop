@@ -1,0 +1,9 @@
+--- a/src/pricing.c
++++ b/src/pricing.c
+@@ -64,5 +64,5 @@
+     discounted = subtotal - discount;
+     tax = round_half_up(discounted, tax_basis_points, 10000);
+-    shipping = discounted >= 5000 ? 0 : 499;
++    shipping = discounted > 5000 ? 0 : 499;
+     total = add_saturated(discounted, tax);
+     total = add_saturated(total, shipping);

@@ -1,0 +1,9 @@
+--- a/src/cart.c
++++ b/src/cart.c
+@@ -52,5 +52,5 @@
+     }
+ 
+-    if (cart->count >= US_CART_MAX) {
++    if (cart->count > US_CART_MAX) {
+         return US_ERR_RANGE;
+     }

@@ -57,11 +57,21 @@
 [PASS] test_files_parse_valid_line
 [PASS] test_files_parse_malformed_table
 [PASS] test_files_parse_size_bound
+[PASS] test_fuzz_corpus_invariants
+[PASS] test_fuzz_line_boundary
+[PASS] test_cart_quantity_boundary
+[PASS] test_product_release_boundary
+[PASS] test_order_username_length_boundary
+[PASS] test_order_full_cart
+[PASS] test_storage_save_load_full_capacity
+[PASS] test_backup_rejects_unreadable_source
+[PASS] test_cart_rejects_unterminated_name
+[PASS] test_repository_rejects_unterminated_sku
 [PASS] test_integration_purchase_flow
 [PASS] test_integration_cancel_releases_stock
 [PASS] test_integration_storage_csv_parse_roundtrip
 [PASS] test_integration_auth_reset_flow
 [PASS] test_integration_corrupted_storage_recovery
 [PASS] test_integration_fuzz_corpus_parser
-65 tests, 0 failures
+75 tests, 0 failures
 exit=0

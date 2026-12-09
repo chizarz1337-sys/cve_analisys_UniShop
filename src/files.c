@@ -239,7 +239,7 @@ static int parse_int_field(const char *text, int *value) {
 }
 
 int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
-    char buffer[96];
+    char buffer[US_PARSE_LINE_MAX];
     char *sku;
     char *name;
     char *price_text;

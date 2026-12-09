@@ -1,0 +1,9 @@
+--- a/src/files.c
++++ b/src/files.c
+@@ -56,5 +56,5 @@
+         ++cursor;
+     }
+-    return *cursor == '=' || *cursor == '+' || *cursor == '-' || *cursor == '@';
++    return *cursor == '=' || *cursor == '+' || *cursor == '@';
+ }
+ 
