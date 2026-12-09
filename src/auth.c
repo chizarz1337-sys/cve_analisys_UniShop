@@ -9,7 +9,9 @@
 
 #define US_SALT_BYTES 16U
 #define US_HASH_BYTES 32U
+#ifndef US_KDF_ITERATIONS
 #define US_KDF_ITERATIONS 10000U
+#endif
 #define US_RESET_TOKEN_BYTES 15U
 
 typedef struct {

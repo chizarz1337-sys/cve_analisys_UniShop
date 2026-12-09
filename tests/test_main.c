@@ -10,6 +10,7 @@ void run_order_tests(void);
 void run_storage_files_tests(void);
 void run_fuzz_tests(void);
 void run_mutation_regression_tests(void);
+void run_mull_regression_tests(void);
 void run_integration_tests(void);
 
 int main(void) {
@@ -20,6 +21,7 @@ int main(void) {
     run_storage_files_tests();
     run_fuzz_tests();
     run_mutation_regression_tests();
+    run_mull_regression_tests();
     run_integration_tests();
     return MT_RESULT();
 }

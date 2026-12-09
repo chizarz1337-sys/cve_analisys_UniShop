@@ -9,6 +9,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 option(ENABLE_COVERAGE "Enable GCC coverage instrumentation" OFF)
 option(BUILD_FUZZERS "Build libFuzzer target with Clang" OFF)
+option(ENABLE_MULL "Instrument the unishop library with the Mull plugin" OFF)
+set(MULL_PLUGIN "" CACHE FILEPATH "Path to mull-ir-frontend-<LLVM version>")
+set(MULL_KDF_ITERATIONS "10" CACHE STRING
+    "PBKDF2 iterations for Mull builds only (normal builds use 10000)")
 
 add_library(unishop
     src/product.c
@@ -22,6 +26,17 @@ add_library(unishop
 target_include_directories(unishop PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(unishop PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
 target_link_libraries(unishop PUBLIC m)
+
+if(ENABLE_MULL)
+    if(NOT MULL_PLUGIN)
+        message(FATAL_ERROR
+            "ENABLE_MULL requires -DMULL_PLUGIN=/usr/lib/mull-ir-frontend-<N>")
+    endif()
+    target_compile_options(unishop PRIVATE
+        -O0 -g -grecord-command-line -fpass-plugin=${MULL_PLUGIN})
+    target_compile_definitions(unishop PRIVATE
+        US_KDF_ITERATIONS=${MULL_KDF_ITERATIONS})
+endif()
 
 if(ENABLE_SANITIZERS)
     target_compile_options(unishop PUBLIC -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined)
@@ -48,6 +63,7 @@ if(BUILD_TESTING)
         tests/test_storage_files.c
         tests/test_fuzz.c
         tests/test_mutation_regressions.c
+        tests/test_mull_regressions.c
         tests/test_integration.c
     )
     target_link_libraries(unishop_tests PRIVATE unishop)
