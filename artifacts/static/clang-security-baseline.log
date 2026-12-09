@@ -1,0 +1,115 @@
+=== unishop-baseline/src/auth.c ===
+unishop-baseline/src/auth.c:42:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   42 |     strcpy(user->username, username);
+      |     ^~~~~~
+unishop-baseline/src/auth.c:42:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   42 |     strcpy(user->username, username);
+      |     ^~~~~~
+unishop-baseline/src/auth.c:43:5: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   43 |     sprintf(user->password_hash, "%lx", weak_hash(password));
+      |     ^~~~~~~
+unishop-baseline/src/auth.c:43:5: note: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   43 |     sprintf(user->password_hash, "%lx", weak_hash(password));
+      |     ^~~~~~~
+unishop-baseline/src/auth.c:44:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   44 |     strcpy(user->email, email);
+      |     ^~~~~~
+unishop-baseline/src/auth.c:44:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   44 |     strcpy(user->email, email);
+      |     ^~~~~~
+unishop-baseline/src/auth.c:62:5: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   62 |     sprintf(digest, "%lx", weak_hash(password));
+      |     ^~~~~~~
+unishop-baseline/src/auth.c:62:5: note: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   62 |     sprintf(digest, "%lx", weak_hash(password));
+      |     ^~~~~~~
+unishop-baseline/src/auth.c:64:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   64 |         fprintf(stderr, "bad password: %s\n", password);
+      |         ^~~~~~~
+unishop-baseline/src/auth.c:64:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   64 |         fprintf(stderr, "bad password: %s\n", password);
+      |         ^~~~~~~
+unishop-baseline/src/auth.c:86:5: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   86 |     snprintf(user->reset_token, sizeof(user->reset_token), "%08x", value);
+      |     ^~~~~~~~
+unishop-baseline/src/auth.c:86:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   86 |     snprintf(user->reset_token, sizeof(user->reset_token), "%08x", value);
+      |     ^~~~~~~~
+unishop-baseline/src/auth.c:88:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   88 |     strcpy(token, user->reset_token);
+      |     ^~~~~~
+unishop-baseline/src/auth.c:88:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   88 |     strcpy(token, user->reset_token);
+      |     ^~~~~~
+unishop-baseline/src/auth.c:103:5: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  103 |     sprintf(user->password_hash, "%lx", weak_hash(new_password));
+      |     ^~~~~~~
+unishop-baseline/src/auth.c:103:5: note: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+  103 |     sprintf(user->password_hash, "%lx", weak_hash(new_password));
+      |     ^~~~~~~
+8 warnings generated.
+=== unishop-baseline/src/cart.c ===
+unishop-baseline/src/cart.c:35:13: warning: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   35 |             memmove(&cart->lines[i], &cart->lines[i + 1],
+      |             ^~~~~~~
+unishop-baseline/src/cart.c:35:13: note: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11
+   35 |             memmove(&cart->lines[i], &cart->lines[i + 1],
+      |             ^~~~~~~
+1 warning generated.
+=== unishop-baseline/src/files.c ===
+unishop-baseline/src/files.c:14:5: warning: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   14 |     sprintf(path, "%s/%s", directory, filename);
+      |     ^~~~~~~
+unishop-baseline/src/files.c:14:5: note: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   14 |     sprintf(path, "%s/%s", directory, filename);
+      |     ^~~~~~~
+unishop-baseline/src/files.c:21:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   21 |         fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
+      |         ^~~~~~~
+unishop-baseline/src/files.c:21:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   21 |         fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
+      |         ^~~~~~~
+unishop-baseline/src/files.c:34:5: warning: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   34 |     sprintf(command, "cp %s %s", source, destination);
+      |     ^~~~~~~
+unishop-baseline/src/files.c:34:5: note: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   34 |     sprintf(command, "cp %s %s", source, destination);
+      |     ^~~~~~~
+unishop-baseline/src/files.c:47:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   47 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+unishop-baseline/src/files.c:47:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   47 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+unishop-baseline/src/files.c:49:9: warning: Call to function 'sscanf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sscanf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   49 |     if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+      |         ^~~~~~
+unishop-baseline/src/files.c:49:9: note: Call to function 'sscanf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sscanf_s' in case of C11
+   49 |     if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+      |         ^~~~~~
+5 warnings generated.
+=== unishop-baseline/src/main.c ===
+=== unishop-baseline/src/order.c ===
+unishop-baseline/src/order.c:23:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   23 |     strcpy(order->username, username);
+      |     ^~~~~~
+unishop-baseline/src/order.c:23:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   23 |     strcpy(order->username, username);
+      |     ^~~~~~
+1 warning generated.
+=== unishop-baseline/src/pricing.c ===
+=== unishop-baseline/src/product.c ===
+unishop-baseline/src/product.c:10:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   10 |     strcpy(product->sku, sku);
+      |     ^~~~~~
+unishop-baseline/src/product.c:10:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   10 |     strcpy(product->sku, sku);
+      |     ^~~~~~
+unishop-baseline/src/product.c:11:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   11 |     strcpy(product->name, name);
+      |     ^~~~~~
+unishop-baseline/src/product.c:11:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   11 |     strcpy(product->name, name);
+      |     ^~~~~~
+2 warnings generated.
+=== unishop-baseline/src/storage.c ===

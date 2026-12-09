@@ -243,7 +243,7 @@ int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *produc
     char *sku;
     char *name;
     char *price_text;
-    char *stock_text;
+    const char *stock_text;
     char *separator;
     int64_t price;
     int stock;

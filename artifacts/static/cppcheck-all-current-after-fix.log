@@ -1,0 +1,173 @@
+include/unishop/auth.h:4:2: information: Include file: <time.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <time.h>
+ ^
+include/unishop/common.h:4:2: information: Include file: <stddef.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stddef.h>
+ ^
+include/unishop/common.h:5:2: information: Include file: <stdint.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdint.h>
+ ^
+src/auth.c:3:2: information: Include file: <ctype.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <ctype.h>
+ ^
+src/auth.c:4:2: information: Include file: <fcntl.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <fcntl.h>
+ ^
+src/auth.c:5:2: information: Include file: <limits.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <limits.h>
+ ^
+src/auth.c:6:2: information: Include file: <stdint.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdint.h>
+ ^
+src/auth.c:7:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+src/auth.c:8:2: information: Include file: <unistd.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <unistd.h>
+ ^
+src/auth.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+src/cart.c:3:2: information: Include file: <limits.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <limits.h>
+ ^
+src/cart.c:4:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+src/files.c:3:2: information: Include file: <ctype.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <ctype.h>
+ ^
+src/files.c:4:2: information: Include file: <errno.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <errno.h>
+ ^
+src/files.c:5:2: information: Include file: <limits.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <limits.h>
+ ^
+src/files.c:6:2: information: Include file: <stdint.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdint.h>
+ ^
+src/files.c:7:2: information: Include file: <stdio.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+ ^
+src/files.c:8:2: information: Include file: <stdlib.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdlib.h>
+ ^
+src/files.c:9:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+src/files.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+src/main.c:1:2: information: Include file: <stdio.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+ ^
+src/order.c:3:2: information: Include file: <limits.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <limits.h>
+ ^
+src/order.c:4:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+src/order.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+src/pricing.c:3:2: information: Include file: <limits.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <limits.h>
+ ^
+src/pricing.c:4:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+src/pricing.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+src/product.c:3:2: information: Include file: <ctype.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <ctype.h>
+ ^
+src/product.c:4:2: information: Include file: <limits.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <limits.h>
+ ^
+src/product.c:5:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+src/product.c:27:16: style: Condition 'length==0' is always true [knownConditionTrueFalse]
+    if (length == 0 || length >= US_SKU_MAX) {
+               ^
+src/product.c:22:16: note: Assuming that condition 'end>start' is not redundant
+    while (end > start && isspace(end[-1])) {
+               ^
+src/product.c:26:14: note: Assignment 'length=(unsigned long)(end-start)', assigned value is less than 1
+    length = (size_t)(end - start);
+             ^
+src/product.c:27:16: note: Condition 'length==0' is always true
+    if (length == 0 || length >= US_SKU_MAX) {
+               ^
+src/storage.c:3:2: information: Include file: <limits.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <limits.h>
+ ^
+src/storage.c:4:2: information: Include file: <stdint.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdint.h>
+ ^
+src/storage.c:5:2: information: Include file: <stdio.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+ ^
+src/storage.c:6:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+src/storage.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+src/auth.c:378:6: style: The function 'us_auth_init' is never used. [unusedFunction]
+void us_auth_init(us_auth_t *auth) {
+     ^
+src/auth.c:384:5: style: The function 'us_auth_register' is never used. [unusedFunction]
+int us_auth_register(us_auth_t *auth, const char *username, const char *password,
+    ^
+src/auth.c:428:5: style: The function 'us_auth_login' is never used. [unusedFunction]
+int us_auth_login(us_auth_t *auth, const char *username, const char *password, time_t now) {
+    ^
+src/auth.c:465:5: style: The function 'us_auth_issue_reset' is never used. [unusedFunction]
+int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
+    ^
+src/auth.c:494:5: style: The function 'us_auth_reset_password' is never used. [unusedFunction]
+int us_auth_reset_password(us_auth_t *auth, const char *username, const char *token,
+    ^
+src/cart.c:64:5: style: The function 'us_cart_remove' is never used. [unusedFunction]
+int us_cart_remove(us_cart_t *cart, const char *sku) {
+    ^
+src/files.c:98:5: style: The function 'us_export_csv' is never used. [unusedFunction]
+int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
+    ^
+src/files.c:148:5: style: The function 'us_backup_file' is never used. [unusedFunction]
+int us_backup_file(const char *source, const char *destination) {
+    ^
+src/files.c:241:5: style: The function 'us_parse_product_line' is never used. [unusedFunction]
+int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
+    ^
+src/order.c:78:5: style: The function 'us_order_pay' is never used. [unusedFunction]
+int us_order_pay(us_order_t *order) {
+    ^
+src/order.c:89:5: style: The function 'us_order_ship' is never used. [unusedFunction]
+int us_order_ship(us_order_t *order) {
+    ^
+src/order.c:100:5: style: The function 'us_order_cancel' is never used. [unusedFunction]
+int us_order_cancel(us_order_t *order) {
+    ^
+src/storage.c:67:5: style: The function 'us_repository_put' is never used. [unusedFunction]
+int us_repository_put(us_repository_t *repo, const us_product_t *product) {
+    ^
+src/storage.c:99:8: style: The function 'us_repository_search' is never used. [unusedFunction]
+size_t us_repository_search(const us_repository_t *repo, const char *text,
+       ^
+src/storage.c:118:5: style: The function 'us_repository_save' is never used. [unusedFunction]
+int us_repository_save(const us_repository_t *repo, const char *path) {
+    ^
+src/storage.c:177:5: style: The function 'us_repository_load' is never used. [unusedFunction]
+int us_repository_load(us_repository_t *repo, const char *path) {
+    ^
+src/storage.c:61:6: style: The function 'us_repository_init' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void us_repository_init(us_repository_t *repo) {
+     ^
+src/storage.c:85:15: style: The function 'us_repository_find' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+us_product_t *us_repository_find(us_repository_t *repo, const char *sku) {
+              ^
+nofile:0:0: information: Active checkers: 121/189 (use --checkers-report=<filename> to see details) [checkersReport]
+

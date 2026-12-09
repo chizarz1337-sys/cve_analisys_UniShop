@@ -1,0 +1,7 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/abubachirtrachov/Документы/cve_analisys_UniShop/build/asan
+[1/4] Building C object CMakeFiles/unishop.dir/src/files.c.o
+[2/4] Linking C static library libunishop.a
+[3/4] Linking C executable unishop_cli
+[4/4] Linking C executable unishop_tests

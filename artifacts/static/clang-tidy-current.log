@@ -1,0 +1,385 @@
+[1/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c.
+26 warnings generated.
+[2/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c.
+31 warnings generated.
+[3/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c.
+40 warnings generated.
+[4/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/main.c.
+41 warnings generated.
+[5/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c.
+46 warnings generated.
+[6/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/pricing.c.
+48 warnings generated.
+[7/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/product.c.
+52 warnings generated.
+[8/8] Processing file /home/abubachirtrachov/Документы/cve_analisys_UniShop/src/storage.c.
+56 warnings generated.
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:178:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  178 |     memset(key_block, 0, sizeof(key_block));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:178:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  178 |     memset(key_block, 0, sizeof(key_block));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:182:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  182 |         memcpy(key_block, key, key_length);
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:182:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  182 |         memcpy(key_block, key, key_length);
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:203:48: warning: 2 adjacent parameters of 'pbkdf2_sha256' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  203 |                           const uint8_t *salt, size_t salt_length,
+      |                                                ^~~~~~~~~~~~~~~~~~~
+  204 |                           uint32_t iterations, uint8_t output[32]) {
+      |                           ~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:203:55: note: the first parameter in the range is 'salt_length'
+  203 |                           const uint8_t *salt, size_t salt_length,
+      |                                                       ^~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:204:36: note: the last parameter in the range is 'iterations'
+  204 |                           uint32_t iterations, uint8_t output[32]) {
+      |                                    ^~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:203:48: note: 
+  203 |                           const uint8_t *salt, size_t salt_length,
+      |                                                ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:204:27: note: 'size_t' and 'uint32_t' may be implicitly converted: 'size_t' (as 'unsigned long') -> 'uint32_t' (as 'unsigned int'), 'uint32_t' (as 'unsigned int') -> 'size_t' (as 'unsigned long')
+  204 |                           uint32_t iterations, uint8_t output[32]) {
+      |                           ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:212:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  212 |     memcpy(salt_block, salt, salt_length);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:212:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  212 |     memcpy(salt_block, salt, salt_length);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:213:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  213 |     memcpy(salt_block + salt_length, counter, sizeof(counter));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:213:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  213 |     memcpy(salt_block + salt_length, counter, sizeof(counter));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:215:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  215 |     memcpy(accumulator, block, sizeof(accumulator));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:215:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  215 |     memcpy(accumulator, block, sizeof(accumulator));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:224:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  224 |     memcpy(output, accumulator, sizeof(accumulator));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:224:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  224 |     memcpy(output, accumulator, sizeof(accumulator));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:287:28: warning: 2 adjacent parameters of 'derive_password' of similar type ('const char *') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  287 | static int derive_password(const char *password, const char *salt_hex, char output[65]) {
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:287:40: note: the first parameter in the range is 'password'
+  287 | static int derive_password(const char *password, const char *salt_hex, char output[65]) {
+      |                                        ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:287:62: note: the last parameter in the range is 'salt_hex'
+  287 | static int derive_password(const char *password, const char *salt_hex, char output[65]) {
+      |                                                              ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:380:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  380 |         memset(auth, 0, sizeof(*auth));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:380:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  380 |         memset(auth, 0, sizeof(*auth));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:419:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  419 |     memset(user, 0, sizeof(*user));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:419:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  419 |     memset(user, 0, sizeof(*user));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:420:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  420 |     memcpy(user->username, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:420:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  420 |     memcpy(user->username, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:421:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  421 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:421:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  421 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:422:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  422 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:422:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  422 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:423:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  423 |     memcpy(user->email, email, email_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:423:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  423 |     memcpy(user->email, email, email_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:490:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  490 |     memcpy(token, user->reset_token, token_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:490:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  490 |     memcpy(token, user->reset_token, token_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:529:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  529 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:529:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  529 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:530:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  530 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/auth.c:530:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  530 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:33:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   33 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:33:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   33 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:74:17: warning: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   74 |                 memmove(&cart->lines[i], &cart->lines[i + 1],
+      |                 ^~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:74:17: note: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11
+   74 |                 memmove(&cart->lines[i], &cart->lines[i + 1],
+      |                 ^~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:78:13: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   78 |             memset(&cart->lines[cart->count], 0, sizeof(cart->lines[0]));
+      |             ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:78:13: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   78 |             memset(&cart->lines[cart->count], 0, sizeof(cart->lines[0]));
+      |             ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:117:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  117 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/cart.c:117:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  117 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:115:14: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  115 |     length = snprintf(path, sizeof(path), "%s/%s", directory, filename);
+      |              ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:115:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  115 |     length = snprintf(path, sizeof(path), "%s/%s", directory, filename);
+      |              ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:131:19: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  131 |                   fprintf(file, ",%lld,%d\n",
+      |                   ^~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:131:19: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  131 |                   fprintf(file, ",%lld,%d\n",
+      |                   ^~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:162:14: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  162 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", destination);
+      |              ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:162:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  162 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", destination);
+      |              ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:173:9: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+  173 |         fclose(input);
+      |         ^~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:173:9: note: cast the expression to void to silence this warning
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [clang-analyzer-unix.Stream]
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Assuming 'source' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:20: note: Assuming 'destination' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                    ^~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:36: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                    ^~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:57: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:158:9: note: Assuming the condition is false
+  158 |         strcmp(source, destination) == 0) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:5: note: Taking false branch
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:9: note: Assuming 'length' is >= 0
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |         ^~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:9: note: Left side of '||' is false
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:23: note: Assuming the condition is false
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:5: note: Taking false branch
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:168:10: note: 'input' is non-null
+  168 |     if (!input) {
+      |          ^~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:168:5: note: Taking false branch
+  168 |     if (!input) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:172:10: note: 'output' is non-null
+  172 |     if (!output) {
+      |          ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:172:5: note: Taking false branch
+  172 |     if (!output) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: note: Assuming this stream operation fails
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:12: note: Assuming the condition is true
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:5: note: Loop condition is true.  Entering loop body
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:178:9: note: Taking false branch
+  178 |         if (fwrite(buffer, 1, count, output) != count) {
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: note: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: warning: Read function called when stream is in EOF state. Function has no effect [clang-analyzer-unix.Stream]
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Assuming 'source' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:20: note: Assuming 'destination' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                    ^~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:36: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                    ^~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:57: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:158:9: note: Assuming the condition is false
+  158 |         strcmp(source, destination) == 0) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:157:5: note: Taking false branch
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:9: note: Assuming 'length' is >= 0
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |         ^~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:9: note: Left side of '||' is false
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:23: note: Assuming the condition is false
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:163:5: note: Taking false branch
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:168:10: note: 'input' is non-null
+  168 |     if (!input) {
+      |          ^~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:168:5: note: Taking false branch
+  168 |     if (!input) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:172:10: note: 'output' is non-null
+  172 |     if (!output) {
+      |          ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:172:5: note: Taking false branch
+  172 |     if (!output) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: note: Assuming stream reaches end-of-file here
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:12: note: Assuming the condition is true
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:5: note: Loop condition is true.  Entering loop body
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |     ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:178:9: note: Taking false branch
+  178 |         if (fwrite(buffer, 1, count, output) != count) {
+      |         ^
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: note: Read function called when stream is in EOF state. Function has no effect
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:258:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  258 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:258:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  258 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:41:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   41 |     memset(order, 0, sizeof(*order));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:41:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   41 |     memset(order, 0, sizeof(*order));
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:46:13: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   46 |             memset(order, 0, sizeof(*order));
+      |             ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:46:13: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   46 |             memset(order, 0, sizeof(*order));
+      |             ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:58:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   58 |         memset(order, 0, sizeof(*order));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:58:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   58 |         memset(order, 0, sizeof(*order));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:63:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   63 |     memcpy(order->username, username, username_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/order.c:63:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   63 |     memcpy(order->username, username, username_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/pricing.c:29:67: warning: 2 adjacent parameters of 'us_calculate_total' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   29 | int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
+      |                                                                   ^~~~~~~~
+   30 |                        int tax_basis_points, us_price_t *out) {
+      |                        ~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/pricing.c:29:71: note: the first parameter in the range is 'vip'
+   29 | int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
+      |                                                                       ^~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/pricing.c:30:28: note: the last parameter in the range is 'tax_basis_points'
+   30 |                        int tax_basis_points, us_price_t *out) {
+      |                            ^~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/product.c:55:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   55 |     memcpy(product->sku, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/product.c:55:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   55 |     memcpy(product->sku, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/product.c:56:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   56 |     memcpy(product->name, name, name_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/product.c:56:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   56 |     memcpy(product->name, name, name_length + 1);
+      |     ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/storage.c:63:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   63 |         memset(repo, 0, sizeof(*repo));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/storage.c:63:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   63 |         memset(repo, 0, sizeof(*repo));
+      |         ^~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/storage.c:135:14: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  135 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", path);
+      |              ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/storage.c:135:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  135 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", path);
+      |              ^~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/storage.c:198:9: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+  198 |         fclose(file);
+      |         ^~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/storage.c:198:9: note: cast the expression to void to silence this warning
+Suppressed 18 warnings (18 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

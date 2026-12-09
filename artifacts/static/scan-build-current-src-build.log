@@ -1,0 +1,21 @@
+scan-build: Using '/usr/bin/clang-22' for static analysis
+[1/10] Building C object CMakeFiles/unishop.dir/src/order.c.o
+[2/10] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+[3/10] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+[4/10] Building C object CMakeFiles/unishop.dir/src/product.c.o
+[5/10] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+[6/10] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+[7/10] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[8/10] Building C object CMakeFiles/unishop.dir/src/files.c.o
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/abubachirtrachov/Документы/cve_analisys_UniShop/src/files.c:177:21: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[9/10] Linking C static library libunishop.a
+[10/10] Linking C executable unishop_cli
+scan-build: Analysis run complete.
+scan-build: 2 bugs found.
+scan-build: Run 'scan-view /home/abubachirtrachov/Документы/cve_analisys_UniShop/artifacts/static/scan-build-current-src/2026-12-09-212849-513918-1' to examine bug reports.

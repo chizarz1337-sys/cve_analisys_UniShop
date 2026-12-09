@@ -1,0 +1,218 @@
+[1/8] Processing file /tmp/opencode/unishop-baseline/src/auth.c.
+18 warnings generated.
+[2/8] Processing file /tmp/opencode/unishop-baseline/src/cart.c.
+20 warnings generated.
+[3/8] Processing file /tmp/opencode/unishop-baseline/src/files.c.
+35 warnings generated.
+[4/8] Processing file /tmp/opencode/unishop-baseline/src/main.c.
+36 warnings generated.
+[5/8] Processing file /tmp/opencode/unishop-baseline/src/order.c.
+38 warnings generated.
+[6/8] Processing file /tmp/opencode/unishop-baseline/src/pricing.c.
+40 warnings generated.
+[7/8] Processing file /tmp/opencode/unishop-baseline/src/product.c.
+44 warnings generated.
+[8/8] Processing file /tmp/opencode/unishop-baseline/src/storage.c.
+49 warnings generated.
+/tmp/opencode/unishop-baseline/src/auth.c:10:17: warning: 'signed char' to 'int' conversion; consider casting to 'unsigned char' first. [bugprone-signed-char-misuse,cert-str34-c]
+   10 |     while ((c = *text++) != 0) {
+      |                 ^
+/tmp/opencode/unishop-baseline/src/auth.c:42:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [clang-analyzer-security.insecureAPI.strcpy]
+   42 |     strcpy(user->username, username);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:42:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   42 |     strcpy(user->username, username);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:43:5: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   43 |     sprintf(user->password_hash, "%lx", weak_hash(password));
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:43:5: note: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   43 |     sprintf(user->password_hash, "%lx", weak_hash(password));
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:43:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   43 |     sprintf(user->password_hash, "%lx", weak_hash(password));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:43:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/auth.c:44:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [clang-analyzer-security.insecureAPI.strcpy]
+   44 |     strcpy(user->email, email);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:44:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   44 |     strcpy(user->email, email);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:62:5: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   62 |     sprintf(digest, "%lx", weak_hash(password));
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:62:5: note: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   62 |     sprintf(digest, "%lx", weak_hash(password));
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:62:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   62 |     sprintf(digest, "%lx", weak_hash(password));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:62:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/auth.c:64:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   64 |         fprintf(stderr, "bad password: %s\n", password);
+      |         ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:64:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   64 |         fprintf(stderr, "bad password: %s\n", password);
+      |         ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:64:9: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   64 |         fprintf(stderr, "bad password: %s\n", password);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:64:9: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/auth.c:85:23: warning: rand() has limited randomness [cert-msc30-c,cert-msc50-cpp]
+   85 |     value = (unsigned)rand();
+      |                       ^
+/tmp/opencode/unishop-baseline/src/auth.c:86:5: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   86 |     snprintf(user->reset_token, sizeof(user->reset_token), "%08x", value);
+      |     ^~~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:86:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   86 |     snprintf(user->reset_token, sizeof(user->reset_token), "%08x", value);
+      |     ^~~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:86:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   86 |     snprintf(user->reset_token, sizeof(user->reset_token), "%08x", value);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:86:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/auth.c:88:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [clang-analyzer-security.insecureAPI.strcpy]
+   88 |     strcpy(token, user->reset_token);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:88:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   88 |     strcpy(token, user->reset_token);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:103:5: warning: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  103 |     sprintf(user->password_hash, "%lx", weak_hash(new_password));
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:103:5: note: Call to function 'sprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+  103 |     sprintf(user->password_hash, "%lx", weak_hash(new_password));
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:103:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+  103 |     sprintf(user->password_hash, "%lx", weak_hash(new_password));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/auth.c:103:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/cart.c:35:13: warning: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   35 |             memmove(&cart->lines[i], &cart->lines[i + 1],
+      |             ^~~~~~~
+/tmp/opencode/unishop-baseline/src/cart.c:35:13: note: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11
+   35 |             memmove(&cart->lines[i], &cart->lines[i + 1],
+      |             ^~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:14:5: warning: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   14 |     sprintf(path, "%s/%s", directory, filename);
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:14:5: note: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   14 |     sprintf(path, "%s/%s", directory, filename);
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:14:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   14 |     sprintf(path, "%s/%s", directory, filename);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:14:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/files.c:19:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   19 |     fputs("sku,name,price_cents,stock\n", file);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:19:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/files.c:21:9: warning: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   21 |         fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
+      |         ^~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:21:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   21 |         fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
+      |         ^~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:21:9: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   21 |         fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |                 repo->products[i].name, (long long)repo->products[i].price_cents,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   23 |                 repo->products[i].stock);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:21:9: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/files.c:25:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   25 |     fclose(file);
+      |     ^~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:25:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/files.c:34:5: warning: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   34 |     sprintf(command, "cp %s %s", source, destination);
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:34:5: note: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11
+   34 |     sprintf(command, "cp %s %s", source, destination);
+      |     ^~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:34:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   34 |     sprintf(command, "cp %s %s", source, destination);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:34:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/files.c:35:12: warning: calling 'system' uses a command processor [bugprone-command-processor,cert-env33-c]
+   35 |     return system(command);
+      |            ^
+/tmp/opencode/unishop-baseline/src/files.c:47:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   47 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:47:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   47 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:49:9: warning: 'sscanf' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtoll' instead [bugprone-unchecked-string-to-number-conversion,cert-err34-c]
+   49 |     if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+      |         ^
+/tmp/opencode/unishop-baseline/src/files.c:49:9: warning: Call to function 'sscanf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sscanf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   49 |     if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+      |         ^~~~~~
+/tmp/opencode/unishop-baseline/src/files.c:49:9: note: Call to function 'sscanf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sscanf_s' in case of C11
+   49 |     if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+      |         ^~~~~~
+/tmp/opencode/unishop-baseline/src/order.c:23:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [clang-analyzer-security.insecureAPI.strcpy]
+   23 |     strcpy(order->username, username);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/order.c:23:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   23 |     strcpy(order->username, username);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/pricing.c:5:67: warning: 2 adjacent parameters of 'us_calculate_total' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+    5 | int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
+      |                                                                   ^~~~~~~~
+    6 |                        int tax_basis_points, us_price_t *out) {
+      |                        ~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/pricing.c:5:71: note: the first parameter in the range is 'vip'
+    5 | int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
+      |                                                                       ^~~
+/tmp/opencode/unishop-baseline/src/pricing.c:6:28: note: the last parameter in the range is 'tax_basis_points'
+    6 |                        int tax_basis_points, us_price_t *out) {
+      |                            ^~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/product.c:6:21: warning: 2 adjacent parameters of 'us_product_init' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+    6 |                     int64_t price_cents, int stock) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/product.c:6:29: note: the first parameter in the range is 'price_cents'
+    6 |                     int64_t price_cents, int stock) {
+      |                             ^~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/product.c:6:46: note: the last parameter in the range is 'stock'
+    6 |                     int64_t price_cents, int stock) {
+      |                                              ^~~~~
+/tmp/opencode/unishop-baseline/src/product.c:6:21: note: 
+    6 |                     int64_t price_cents, int stock) {
+      |                     ^
+/tmp/opencode/unishop-baseline/src/product.c:6:42: note: 'int64_t' and 'int' may be implicitly converted: 'int64_t' (as 'long') -> 'int', 'int' -> 'int64_t' (as 'long')
+    6 |                     int64_t price_cents, int stock) {
+      |                                          ^
+/tmp/opencode/unishop-baseline/src/product.c:10:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [clang-analyzer-security.insecureAPI.strcpy]
+   10 |     strcpy(product->sku, sku);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/product.c:10:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   10 |     strcpy(product->sku, sku);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/product.c:11:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [clang-analyzer-security.insecureAPI.strcpy]
+   11 |     strcpy(product->name, name);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/product.c:11:5: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   11 |     strcpy(product->name, name);
+      |     ^~~~~~
+/tmp/opencode/unishop-baseline/src/storage.c:64:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   64 |     fwrite(repo, sizeof(*repo), 1, file);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/storage.c:64:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/storage.c:65:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   65 |     fclose(file);
+      |     ^~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/storage.c:65:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/storage.c:78:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   78 |     fread(repo, sizeof(*repo), 1, file);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/storage.c:78:5: note: cast the expression to void to silence this warning
+/tmp/opencode/unishop-baseline/src/storage.c:79:5: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   79 |     fclose(file);
+      |     ^~~~~~~~~~~~
+/tmp/opencode/unishop-baseline/src/storage.c:79:5: note: cast the expression to void to silence this warning
+Suppressed 8 warnings (8 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

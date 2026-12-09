@@ -1,0 +1,14 @@
+scan-build: Using '/usr/bin/clang-22' for static analysis
+[1/10] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+[2/10] Building C object CMakeFiles/unishop.dir/src/order.c.o
+[3/10] Building C object CMakeFiles/unishop.dir/src/files.c.o
+[4/10] Building C object CMakeFiles/unishop.dir/src/product.c.o
+[5/10] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+[6/10] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[7/10] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+[8/10] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+[9/10] Linking C static library libunishop.a
+[10/10] Linking C executable unishop_cli
+scan-build: Analysis run complete.
+scan-build: Removing directory '/home/abubachirtrachov/Документы/cve_analisys_UniShop/artifacts/static/scan-build-baseline/2026-12-09-213209-519331-1' because it contains no reports.
+scan-build: No bugs found.

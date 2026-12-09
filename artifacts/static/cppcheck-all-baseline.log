@@ -1,0 +1,105 @@
+/tmp/opencode/unishop-baseline/include/unishop/auth.h:4:2: information: Include file: <time.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <time.h>
+ ^
+/tmp/opencode/unishop-baseline/include/unishop/common.h:4:2: information: Include file: <stddef.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stddef.h>
+ ^
+/tmp/opencode/unishop-baseline/include/unishop/common.h:5:2: information: Include file: <stdint.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdint.h>
+ ^
+/tmp/opencode/unishop-baseline/src/auth.c:3:2: information: Include file: <stdio.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+ ^
+/tmp/opencode/unishop-baseline/src/auth.c:4:2: information: Include file: <stdlib.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdlib.h>
+ ^
+/tmp/opencode/unishop-baseline/src/auth.c:5:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+/tmp/opencode/unishop-baseline/src/cart.c:3:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+/tmp/opencode/unishop-baseline/src/files.c:3:2: information: Include file: <stdio.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+ ^
+/tmp/opencode/unishop-baseline/src/files.c:4:2: information: Include file: <stdlib.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdlib.h>
+ ^
+/tmp/opencode/unishop-baseline/src/files.c:5:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+/tmp/opencode/unishop-baseline/src/main.c:1:2: information: Include file: <stdio.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+ ^
+/tmp/opencode/unishop-baseline/src/order.c:3:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+/tmp/opencode/unishop-baseline/src/pricing.c:3:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+/tmp/opencode/unishop-baseline/src/product.c:3:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+/tmp/opencode/unishop-baseline/src/storage.c:3:2: information: Include file: <stdio.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+ ^
+/tmp/opencode/unishop-baseline/src/storage.c:4:2: information: Include file: <string.h> not found. Please note: Standard library headers do not need to be provided to get proper results. [missingIncludeSystem]
+#include <string.h>
+ ^
+/tmp/opencode/unishop-baseline/src/auth.c:26:6: style: The function 'us_auth_init' is never used. [unusedFunction]
+void us_auth_init(us_auth_t *auth) {
+     ^
+/tmp/opencode/unishop-baseline/src/auth.c:32:5: style: The function 'us_auth_register' is never used. [unusedFunction]
+int us_auth_register(us_auth_t *auth, const char *username, const char *password,
+    ^
+/tmp/opencode/unishop-baseline/src/auth.c:52:5: style: The function 'us_auth_login' is never used. [unusedFunction]
+int us_auth_login(us_auth_t *auth, const char *username, const char *password, time_t now) {
+    ^
+/tmp/opencode/unishop-baseline/src/auth.c:74:5: style: The function 'us_auth_issue_reset' is never used. [unusedFunction]
+int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
+    ^
+/tmp/opencode/unishop-baseline/src/auth.c:93:5: style: The function 'us_auth_reset_password' is never used. [unusedFunction]
+int us_auth_reset_password(us_auth_t *auth, const char *username, const char *token,
+    ^
+/tmp/opencode/unishop-baseline/src/cart.c:28:5: style: The function 'us_cart_remove' is never used. [unusedFunction]
+int us_cart_remove(us_cart_t *cart, const char *sku) {
+    ^
+/tmp/opencode/unishop-baseline/src/files.c:7:5: style: The function 'us_export_csv' is never used. [unusedFunction]
+int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
+    ^
+/tmp/opencode/unishop-baseline/src/files.c:29:5: style: The function 'us_backup_file' is never used. [unusedFunction]
+int us_backup_file(const char *source, const char *destination) {
+    ^
+/tmp/opencode/unishop-baseline/src/files.c:38:5: style: The function 'us_parse_product_line' is never used. [unusedFunction]
+int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
+    ^
+/tmp/opencode/unishop-baseline/src/order.c:30:5: style: The function 'us_order_pay' is never used. [unusedFunction]
+int us_order_pay(us_order_t *order) {
+    ^
+/tmp/opencode/unishop-baseline/src/order.c:38:5: style: The function 'us_order_ship' is never used. [unusedFunction]
+int us_order_ship(us_order_t *order) {
+    ^
+/tmp/opencode/unishop-baseline/src/order.c:46:5: style: The function 'us_order_cancel' is never used. [unusedFunction]
+int us_order_cancel(us_order_t *order) {
+    ^
+/tmp/opencode/unishop-baseline/src/storage.c:6:6: style: The function 'us_repository_init' is never used. [unusedFunction]
+void us_repository_init(us_repository_t *repo) {
+     ^
+/tmp/opencode/unishop-baseline/src/storage.c:12:5: style: The function 'us_repository_put' is never used. [unusedFunction]
+int us_repository_put(us_repository_t *repo, const us_product_t *product) {
+    ^
+/tmp/opencode/unishop-baseline/src/storage.c:39:8: style: The function 'us_repository_search' is never used. [unusedFunction]
+size_t us_repository_search(const us_repository_t *repo, const char *text,
+       ^
+/tmp/opencode/unishop-baseline/src/storage.c:55:5: style: The function 'us_repository_save' is never used. [unusedFunction]
+int us_repository_save(const us_repository_t *repo, const char *path) {
+    ^
+/tmp/opencode/unishop-baseline/src/storage.c:69:5: style: The function 'us_repository_load' is never used. [unusedFunction]
+int us_repository_load(us_repository_t *repo, const char *path) {
+    ^
+/tmp/opencode/unishop-baseline/src/storage.c:26:15: style: The function 'us_repository_find' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+us_product_t *us_repository_find(us_repository_t *repo, const char *sku) {
+              ^
+nofile:0:0: information: Active checkers: 121/189 (use --checkers-report=<filename> to see details) [checkersReport]
+
+exit=1

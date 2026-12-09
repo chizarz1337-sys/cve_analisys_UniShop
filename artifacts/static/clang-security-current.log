@@ -1,0 +1,336 @@
+=== src/auth.c ===
+src/auth.c:178:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  178 |     memset(key_block, 0, sizeof(key_block));
+      |     ^~~~~~
+src/auth.c:178:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  178 |     memset(key_block, 0, sizeof(key_block));
+      |     ^~~~~~
+src/auth.c:182:9: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  182 |         memcpy(key_block, key, key_length);
+      |         ^~~~~~
+src/auth.c:182:9: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  182 |         memcpy(key_block, key, key_length);
+      |         ^~~~~~
+src/auth.c:212:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  212 |     memcpy(salt_block, salt, salt_length);
+      |     ^~~~~~
+src/auth.c:212:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  212 |     memcpy(salt_block, salt, salt_length);
+      |     ^~~~~~
+src/auth.c:213:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  213 |     memcpy(salt_block + salt_length, counter, sizeof(counter));
+      |     ^~~~~~
+src/auth.c:213:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  213 |     memcpy(salt_block + salt_length, counter, sizeof(counter));
+      |     ^~~~~~
+src/auth.c:215:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  215 |     memcpy(accumulator, block, sizeof(accumulator));
+      |     ^~~~~~
+src/auth.c:215:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  215 |     memcpy(accumulator, block, sizeof(accumulator));
+      |     ^~~~~~
+src/auth.c:224:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  224 |     memcpy(output, accumulator, sizeof(accumulator));
+      |     ^~~~~~
+src/auth.c:224:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  224 |     memcpy(output, accumulator, sizeof(accumulator));
+      |     ^~~~~~
+src/auth.c:380:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  380 |         memset(auth, 0, sizeof(*auth));
+      |         ^~~~~~
+src/auth.c:380:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  380 |         memset(auth, 0, sizeof(*auth));
+      |         ^~~~~~
+src/auth.c:419:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  419 |     memset(user, 0, sizeof(*user));
+      |     ^~~~~~
+src/auth.c:419:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  419 |     memset(user, 0, sizeof(*user));
+      |     ^~~~~~
+src/auth.c:420:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  420 |     memcpy(user->username, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+src/auth.c:420:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  420 |     memcpy(user->username, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+src/auth.c:421:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  421 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+src/auth.c:421:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  421 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+src/auth.c:422:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  422 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+src/auth.c:422:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  422 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+src/auth.c:423:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  423 |     memcpy(user->email, email, email_length + 1);
+      |     ^~~~~~
+src/auth.c:423:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  423 |     memcpy(user->email, email, email_length + 1);
+      |     ^~~~~~
+src/auth.c:490:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  490 |     memcpy(token, user->reset_token, token_length + 1);
+      |     ^~~~~~
+src/auth.c:490:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  490 |     memcpy(token, user->reset_token, token_length + 1);
+      |     ^~~~~~
+src/auth.c:529:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  529 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+src/auth.c:529:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  529 |     memcpy(user->salt, salt_hex, sizeof(salt_hex));
+      |     ^~~~~~
+src/auth.c:530:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  530 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+src/auth.c:530:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  530 |     memcpy(user->password_hash, hash, sizeof(hash));
+      |     ^~~~~~
+15 warnings generated.
+=== src/cart.c ===
+src/cart.c:33:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   33 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+src/cart.c:33:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   33 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+src/cart.c:74:17: warning: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   74 |                 memmove(&cart->lines[i], &cart->lines[i + 1],
+      |                 ^~~~~~~
+src/cart.c:74:17: note: Call to function 'memmove' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memmove_s' in case of C11
+   74 |                 memmove(&cart->lines[i], &cart->lines[i + 1],
+      |                 ^~~~~~~
+src/cart.c:78:13: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   78 |             memset(&cart->lines[cart->count], 0, sizeof(cart->lines[0]));
+      |             ^~~~~~
+src/cart.c:78:13: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   78 |             memset(&cart->lines[cart->count], 0, sizeof(cart->lines[0]));
+      |             ^~~~~~
+src/cart.c:117:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  117 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+src/cart.c:117:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  117 |         memset(cart, 0, sizeof(*cart));
+      |         ^~~~~~
+4 warnings generated.
+=== src/files.c ===
+src/files.c:115:14: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  115 |     length = snprintf(path, sizeof(path), "%s/%s", directory, filename);
+      |              ^~~~~~~~
+src/files.c:115:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  115 |     length = snprintf(path, sizeof(path), "%s/%s", directory, filename);
+      |              ^~~~~~~~
+src/files.c:131:19: warning: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  131 |                   fprintf(file, ",%lld,%d\n",
+      |                   ^~~~~~~
+src/files.c:131:19: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  131 |                   fprintf(file, ",%lld,%d\n",
+      |                   ^~~~~~~
+src/files.c:162:14: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  162 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", destination);
+      |              ^~~~~~~~
+src/files.c:162:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  162 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", destination);
+      |              ^~~~~~~~
+src/files.c:177:21: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:157:9: note: Assuming 'source' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+src/files.c:157:20: note: Assuming 'destination' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                    ^~~~~~~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+src/files.c:157:36: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                    ^~~~~~~~~~~~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+src/files.c:157:57: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+src/files.c:158:9: note: Assuming the condition is false
+  158 |         strcmp(source, destination) == 0) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:157:5: note: Taking false branch
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |     ^
+src/files.c:163:9: note: Assuming 'length' is >= 0
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |         ^~~~~~~~~~
+src/files.c:163:9: note: Left side of '||' is false
+src/files.c:163:23: note: Assuming the condition is false
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:163:5: note: Taking false branch
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |     ^
+src/files.c:168:10: note: 'input' is non-null
+  168 |     if (!input) {
+      |          ^~~~~
+src/files.c:168:5: note: Taking false branch
+  168 |     if (!input) {
+      |     ^
+src/files.c:172:10: note: 'output' is non-null
+  172 |     if (!output) {
+      |          ^~~~~~
+src/files.c:172:5: note: Taking false branch
+  172 |     if (!output) {
+      |     ^
+src/files.c:177:21: note: Assuming this stream operation fails
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:177:12: note: Assuming the condition is true
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:177:5: note: Loop condition is true.  Entering loop body
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |     ^
+src/files.c:178:9: note: Taking false branch
+  178 |         if (fwrite(buffer, 1, count, output) != count) {
+      |         ^
+src/files.c:177:21: note: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:177:21: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:157:9: note: Assuming 'source' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+src/files.c:157:20: note: Assuming 'destination' is non-null
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                    ^~~~~~~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+src/files.c:157:36: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                    ^~~~~~~~~~~~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+src/files.c:157:57: note: Assuming the condition is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~
+src/files.c:157:9: note: Left side of '||' is false
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |         ^
+src/files.c:158:9: note: Assuming the condition is false
+  158 |         strcmp(source, destination) == 0) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:157:5: note: Taking false branch
+  157 |     if (!source || !destination || source[0] == '\0' || destination[0] == '\0' ||
+      |     ^
+src/files.c:163:9: note: Assuming 'length' is >= 0
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |         ^~~~~~~~~~
+src/files.c:163:9: note: Left side of '||' is false
+src/files.c:163:23: note: Assuming the condition is false
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:163:5: note: Taking false branch
+  163 |     if (length < 0 || (size_t)length >= sizeof(temporary)) {
+      |     ^
+src/files.c:168:10: note: 'input' is non-null
+  168 |     if (!input) {
+      |          ^~~~~
+src/files.c:168:5: note: Taking false branch
+  168 |     if (!input) {
+      |     ^
+src/files.c:172:10: note: 'output' is non-null
+  172 |     if (!output) {
+      |          ^~~~~~
+src/files.c:172:5: note: Taking false branch
+  172 |     if (!output) {
+      |     ^
+src/files.c:177:21: note: Assuming stream reaches end-of-file here
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:177:12: note: Assuming the condition is true
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:177:5: note: Loop condition is true.  Entering loop body
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |     ^
+src/files.c:178:9: note: Taking false branch
+  178 |         if (fwrite(buffer, 1, count, output) != count) {
+      |         ^
+src/files.c:177:21: note: Read function called when stream is in EOF state. Function has no effect
+  177 |     while ((count = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/files.c:258:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  258 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+src/files.c:258:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+  258 |     memcpy(buffer, data, size);
+      |     ^~~~~~
+6 warnings generated.
+=== src/main.c ===
+=== src/order.c ===
+src/order.c:41:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   41 |     memset(order, 0, sizeof(*order));
+      |     ^~~~~~
+src/order.c:41:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   41 |     memset(order, 0, sizeof(*order));
+      |     ^~~~~~
+src/order.c:46:13: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   46 |             memset(order, 0, sizeof(*order));
+      |             ^~~~~~
+src/order.c:46:13: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   46 |             memset(order, 0, sizeof(*order));
+      |             ^~~~~~
+src/order.c:58:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   58 |         memset(order, 0, sizeof(*order));
+      |         ^~~~~~
+src/order.c:58:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   58 |         memset(order, 0, sizeof(*order));
+      |         ^~~~~~
+src/order.c:63:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   63 |     memcpy(order->username, username, username_length + 1);
+      |     ^~~~~~
+src/order.c:63:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   63 |     memcpy(order->username, username, username_length + 1);
+      |     ^~~~~~
+4 warnings generated.
+=== src/pricing.c ===
+=== src/product.c ===
+src/product.c:55:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   55 |     memcpy(product->sku, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+src/product.c:55:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   55 |     memcpy(product->sku, normalized, strlen(normalized) + 1);
+      |     ^~~~~~
+src/product.c:56:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   56 |     memcpy(product->name, name, name_length + 1);
+      |     ^~~~~~
+src/product.c:56:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   56 |     memcpy(product->name, name, name_length + 1);
+      |     ^~~~~~
+2 warnings generated.
+=== src/storage.c ===
+src/storage.c:63:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   63 |         memset(repo, 0, sizeof(*repo));
+      |         ^~~~~~
+src/storage.c:63:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   63 |         memset(repo, 0, sizeof(*repo));
+      |         ^~~~~~
+src/storage.c:135:14: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  135 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", path);
+      |              ^~~~~~~~
+src/storage.c:135:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  135 |     length = snprintf(temporary, sizeof(temporary), "%s.tmp", path);
+      |              ^~~~~~~~
+2 warnings generated.

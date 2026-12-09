@@ -1,0 +1,13 @@
+src/product.c:27:16: style: Condition 'length==0' is always true [knownConditionTrueFalse]
+    if (length == 0 || length >= US_SKU_MAX) {
+               ^
+src/product.c:22:16: note: Assuming that condition 'end>start' is not redundant
+    while (end > start && isspace(end[-1])) {
+               ^
+src/product.c:26:14: note: Assignment 'length=(unsigned long)(end-start)', assigned value is less than 1
+    length = (size_t)(end - start);
+             ^
+src/product.c:27:16: note: Condition 'length==0' is always true
+    if (length == 0 || length >= US_SKU_MAX) {
+               ^
+exit=1
