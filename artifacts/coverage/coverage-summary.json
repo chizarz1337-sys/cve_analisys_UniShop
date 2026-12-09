@@ -5,8 +5,8 @@
         {
             "filename": "src/auth.c",
             "line_total": 298,
-            "line_covered": 285,
-            "line_percent": 95.6,
+            "line_covered": 287,
+            "line_percent": 96.3,
             "function_total": 23,
             "function_covered": 23,
             "function_percent": 100.0,
@@ -23,8 +23,8 @@
             "function_covered": 7,
             "function_percent": 100.0,
             "branch_total": 66,
-            "branch_covered": 54,
-            "branch_percent": 81.8
+            "branch_covered": 57,
+            "branch_percent": 86.4
         },
         {
             "filename": "src/files.c",
@@ -95,17 +95,17 @@
             "function_covered": 14,
             "function_percent": 100.0,
             "branch_total": 146,
-            "branch_covered": 115,
-            "branch_percent": 78.8
+            "branch_covered": 116,
+            "branch_percent": 79.5
         }
     ],
     "line_total": 825,
-    "line_covered": 770,
-    "line_percent": 93.3,
+    "line_covered": 772,
+    "line_percent": 93.6,
     "function_total": 68,
     "function_covered": 68,
     "function_percent": 100.0,
     "branch_total": 724,
-    "branch_covered": 602,
-    "branch_percent": 83.1
+    "branch_covered": 606,
+    "branch_percent": 83.7
 }

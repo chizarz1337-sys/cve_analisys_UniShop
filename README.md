@@ -47,11 +47,11 @@ tooling/fuzz.sh 100000000    # расширенный прогон
 ## Мутационное тестирование
 
 ```bash
-tooling/mutate.py
+tooling/mull.sh
 ```
 
-Mull в окружении отсутствует, поэтому используется собственный мутатор;
-результаты — `artifacts/mutation/report.md`.
+Mull запускается в контейнере `mull-dev` по инструкции из `podman.md`:
+Ubuntu 26.04, Clang 21, Mull 0.39.1. Результаты — `artifacts/mull/`.
 
 ## Отчёты
 

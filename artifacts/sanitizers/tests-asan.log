@@ -67,11 +67,20 @@
 [PASS] test_backup_rejects_unreadable_source
 [PASS] test_cart_rejects_unterminated_name
 [PASS] test_repository_rejects_unterminated_sku
+[PASS] test_cart_rejects_empty_sku
+[PASS] test_cart_rejects_unterminated_sku
+[PASS] test_cart_accepts_zero_price_and_stock
+[PASS] test_cart_accepts_zero_quantity
+[PASS] test_product_accepts_zero_quantity
+[PASS] test_storage_accepts_zero_price_and_stock
+[PASS] test_storage_rejects_empty_sku
+[PASS] test_order_accepts_zero_quantity_line
+[PASS] test_csv_accepts_zero_price_and_stock
 [PASS] test_integration_purchase_flow
 [PASS] test_integration_cancel_releases_stock
 [PASS] test_integration_storage_csv_parse_roundtrip
 [PASS] test_integration_auth_reset_flow
 [PASS] test_integration_corrupted_storage_recovery
 [PASS] test_integration_fuzz_corpus_parser
-75 tests, 0 failures
+84 tests, 0 failures
 exit=0

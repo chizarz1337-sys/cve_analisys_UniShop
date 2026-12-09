@@ -27,7 +27,7 @@
 ## 2. Инфраструктура тестов
 
 Реализовано: `tests/minitest.h`, `tests/test_main.c`, `tests/test_util.h/.c`
-и 8 файлов с тестами; всего 75 тестов.
+и 9 файлов с тестами; всего 84 теста.
 
 | Компонент | Назначение |
 |---|---|
@@ -39,6 +39,7 @@
 | `tests/test_storage_files.c` | 21 тест хранилища, CSV, backup и парсера |
 | `tests/test_fuzz.c` | 2 теста инвариантов парсера и границ 95/96 байт |
 | `tests/test_mutation_regressions.c` | 8 тестов, уничтожающих выжившие мутанты |
+| `tests/test_mull_regressions.c` | 9 тестов по выжившим мутантам Mull |
 | `tests/test_integration.c` | 6 сквозных сценариев |
 
 Дополнительно:
@@ -184,7 +185,8 @@
 - SEC-09 использует временный каталог и маркерный файл; shell не исполняется.
 
 Результаты: 100 млн итераций, 0 падений (`report/stage3_fuzz.md`);
-mutation score 19/20 (`report/stage3_mutation.md`).
+Mull: 505 мутантов, 380 killed, 125 survived, mutation score 75 %
+(`report/stage3_mutation.md`).
 
 ## 12. Сводка и трассировка
 
@@ -201,7 +203,7 @@ mutation score 19/20 (`report/stage3_mutation.md`).
 На baseline были реализованы 3 условия (N-01, N-02, N-03). После этапов
 3.2.2–3.2.4 реализованы все 58: 56 подтверждены тестами, SEC-04 — анализом
 кода (тайминг-тест нестабилен), SEC-05 дополнительно подтверждён тестом
-`test_auth_passwords_are_salted_and_hashed`. Итоговый набор — 75 тестов.
+`test_auth_passwords_are_salted_and_hashed`. Итоговый набор — 84 теста.
 
 Трассировка «угроза → риск → условие»:
 

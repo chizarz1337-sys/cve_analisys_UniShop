@@ -1,0 +1,100 @@
+==855021== Memcheck, a memory error detector
+==855021== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==855021== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==855021== Command: /home/abubachirtrachov/__________________/cve_analisys_UniShop/build/plain/unishop_tests
+==855021== 
+[PASS] test_product_normal_initialization
+[PASS] test_product_sku_normalization
+[PASS] test_product_length_limits
+[PASS] test_product_reserve_and_release
+[PASS] test_cart_regular_subtotal
+[PASS] test_cart_add_existing_increases_quantity
+[PASS] test_cart_remove_existing_and_missing
+[PASS] test_cart_capacity_table
+[PASS] test_cart_subtotal_large_values
+[PASS] test_cart_quantity_overflow
+[PASS] test_cart_clear
+[PASS] test_cart_null_arguments
+[PASS] test_pricing_regular_total
+[PASS] test_pricing_coupon_table
+[PASS] test_pricing_tax_bounds
+[PASS] test_pricing_invalid_arguments
+[PASS] test_pricing_saturation_without_overflow
+[PASS] test_pricing_empty_cart_with_vip
+[PASS] test_auth_register_login_and_normalization
+[PASS] test_auth_password_policy_table
+[PASS] test_auth_lockout_after_five_failures
+[PASS] test_auth_success_resets_failure_counter
+[PASS] test_auth_reset_token_lifecycle
+[PASS] test_auth_reset_token_expires
+[PASS] test_auth_reset_rejects_weak_password
+[PASS] test_auth_passwords_are_salted_and_hashed
+[PASS] test_auth_does_not_log_secrets
+[PASS] test_auth_capacity_table
+[PASS] test_auth_length_limits
+[PASS] test_auth_invalid_arguments
+[PASS] test_auth_long_password_and_salt_forms
+[PASS] test_order_create_happy_path
+[PASS] test_order_snapshot_is_independent
+[PASS] test_order_reservation_rollback
+[PASS] test_order_calculation_failure_rolls_back
+[PASS] test_order_state_transition_table
+[PASS] test_order_cancel_releases_stock_once
+[PASS] test_order_invalid_arguments
+[PASS] test_storage_put_and_find
+[PASS] test_storage_capacity_table
+[PASS] test_storage_rejects_invalid_product
+[PASS] test_storage_search_respects_capacity
+[PASS] test_storage_save_load_roundtrip
+[PASS] test_storage_load_missing_keeps_repository
+[PASS] test_storage_corrupted_files
+[PASS] test_storage_save_invalid_path
+[PASS] test_storage_save_rejects_invalid_repository
+[PASS] test_storage_put_replaces_existing_and_handles_nulls
+[PASS] test_files_csv_basic
+[PASS] test_files_csv_escaping_table
+[PASS] test_files_csv_path_traversal
+[PASS] test_files_csv_invalid_directory
+[PASS] test_files_filename_validation
+[PASS] test_files_export_rejects_invalid_repository
+[PASS] test_files_backup_copy
+[PASS] test_files_backup_errors_and_no_shell
+[PASS] test_files_parse_valid_line
+[PASS] test_files_parse_malformed_table
+[PASS] test_files_parse_size_bound
+[PASS] test_fuzz_corpus_invariants
+[PASS] test_fuzz_line_boundary
+[PASS] test_cart_quantity_boundary
+[PASS] test_product_release_boundary
+[PASS] test_order_username_length_boundary
+[PASS] test_order_full_cart
+[PASS] test_storage_save_load_full_capacity
+[PASS] test_backup_rejects_unreadable_source
+[PASS] test_cart_rejects_unterminated_name
+[PASS] test_repository_rejects_unterminated_sku
+[PASS] test_cart_rejects_empty_sku
+[PASS] test_cart_rejects_unterminated_sku
+[PASS] test_cart_accepts_zero_price_and_stock
+[PASS] test_cart_accepts_zero_quantity
+[PASS] test_product_accepts_zero_quantity
+[PASS] test_storage_accepts_zero_price_and_stock
+[PASS] test_storage_rejects_empty_sku
+[PASS] test_order_accepts_zero_quantity_line
+[PASS] test_csv_accepts_zero_price_and_stock
+[PASS] test_integration_purchase_flow
+[PASS] test_integration_cancel_releases_stock
+[PASS] test_integration_storage_csv_parse_roundtrip
+[PASS] test_integration_auth_reset_flow
+[PASS] test_integration_corrupted_storage_recovery
+[PASS] test_integration_fuzz_corpus_parser
+84 tests, 0 failures
+==855021== 
+==855021== HEAP SUMMARY:
+==855021==     in use at exit: 0 bytes in 0 blocks
+==855021==   total heap usage: 166 allocs, 166 frees, 845,289 bytes allocated
+==855021== 
+==855021== All heap blocks were freed -- no leaks are possible
+==855021== 
+==855021== For lists of detected and suppressed errors, rerun with: -s
+==855021== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+exit=0

@@ -1,8 +1,8 @@
-==546753== Memcheck, a memory error detector
-==546753== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
-==546753== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
-==546753== Command: /home/abubachirtrachov/__________________/cve_analisys_UniShop/build/plain/unishop_tests
-==546753== 
+==855021== Memcheck, a memory error detector
+==855021== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==855021== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==855021== Command: /home/abubachirtrachov/__________________/cve_analisys_UniShop/build/plain/unishop_tests
+==855021== 
 [PASS] test_product_normal_initialization
 [PASS] test_product_sku_normalization
 [PASS] test_product_length_limits
@@ -72,20 +72,29 @@
 [PASS] test_backup_rejects_unreadable_source
 [PASS] test_cart_rejects_unterminated_name
 [PASS] test_repository_rejects_unterminated_sku
+[PASS] test_cart_rejects_empty_sku
+[PASS] test_cart_rejects_unterminated_sku
+[PASS] test_cart_accepts_zero_price_and_stock
+[PASS] test_cart_accepts_zero_quantity
+[PASS] test_product_accepts_zero_quantity
+[PASS] test_storage_accepts_zero_price_and_stock
+[PASS] test_storage_rejects_empty_sku
+[PASS] test_order_accepts_zero_quantity_line
+[PASS] test_csv_accepts_zero_price_and_stock
 [PASS] test_integration_purchase_flow
 [PASS] test_integration_cancel_releases_stock
 [PASS] test_integration_storage_csv_parse_roundtrip
 [PASS] test_integration_auth_reset_flow
 [PASS] test_integration_corrupted_storage_recovery
 [PASS] test_integration_fuzz_corpus_parser
-75 tests, 0 failures
-==546753== 
-==546753== HEAP SUMMARY:
-==546753==     in use at exit: 0 bytes in 0 blocks
-==546753==   total heap usage: 162 allocs, 162 frees, 807,880 bytes allocated
-==546753== 
-==546753== All heap blocks were freed -- no leaks are possible
-==546753== 
-==546753== For lists of detected and suppressed errors, rerun with: -s
-==546753== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+84 tests, 0 failures
+==855021== 
+==855021== HEAP SUMMARY:
+==855021==     in use at exit: 0 bytes in 0 blocks
+==855021==   total heap usage: 166 allocs, 166 frees, 845,289 bytes allocated
+==855021== 
+==855021== All heap blocks were freed -- no leaks are possible
+==855021== 
+==855021== For lists of detected and suppressed errors, rerun with: -s
+==855021== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 exit=0

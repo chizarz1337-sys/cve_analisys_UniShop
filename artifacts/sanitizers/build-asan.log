@@ -1,15 +1,9 @@
 -- Configuring done (0.0s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/abubachirtrachov/Документы/cve_analisys_UniShop/build/asan
-[1/12] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
-[2/12] Building C object CMakeFiles/unishop.dir/src/cart.c.o
-[3/12] Building C object CMakeFiles/unishop.dir/src/product.c.o
-[4/12] Building C object CMakeFiles/unishop.dir/src/order.c.o
-[5/12] Building C object CMakeFiles/unishop.dir/src/auth.c.o
-[6/12] Building C object CMakeFiles/unishop.dir/src/files.c.o
-[7/12] Building C object CMakeFiles/unishop.dir/src/storage.c.o
-[8/12] Building C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o
-[9/12] Linking C static library libunishop.a
-[10/12] Linking C executable unishop_cli
-[11/12] Building C object CMakeFiles/unishop_tests.dir/tests/test_mutation_regressions.c.o
-[12/12] Linking C executable unishop_tests
+[1/6] Building C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o
+[2/6] Building C object CMakeFiles/unishop_tests.dir/tests/test_mull_regressions.c.o
+[3/6] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[4/6] Linking C static library libunishop.a
+[5/6] Linking C executable unishop_cli
+[6/6] Linking C executable unishop_tests
