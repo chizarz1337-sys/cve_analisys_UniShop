@@ -131,6 +131,8 @@ Mull установлен в контейнер `mull-dev` по инструкц
 - Добавлено 9 тестов (`tests/test_mull_regressions.c`).
 - Повторный прогон: **380 killed, 125 survived**, mutation score **75 %**
   (уничтожено 13 мутантов).
+- Контрольный прогон с реальным `US_KDF_ITERATIONS=10000` и 10 воркерами:
+  тот же результат 380/505, время **67 мин 18 с** (`artifacts/mull/mull-40m.log`).
 
 Отчёт: `report/stage3_mutation.md`, артефакты `artifacts/mull/`.
 
